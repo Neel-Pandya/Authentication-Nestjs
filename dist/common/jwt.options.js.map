@@ -1,0 +1,1 @@
+{"version":3,"file":"jwt.options.js","sourceRoot":"","sources":["../../src/common/jwt.options.ts"],"names":[],"mappings":";;;AAIA,MAAa,SAAS;IACpB,YAA6B,MAA2B;QAA3B,WAAM,GAAN,MAAM,CAAqB;IAAG,CAAC;IAC5D,gBAAgB;QACd,OAAO;YACL,MAAM,EAAE,IAAI,CAAC,MAAM,CAAC,GAAG,CAAS,YAAY,CAAC;YAC7C,WAAW,EAAE;gBACX,SAAS,EAAE,IAAI;aAChB;SACF,CAAC;IACJ,CAAC;CACF;AAVD,8BAUC"}
