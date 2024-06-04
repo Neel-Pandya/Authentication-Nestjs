@@ -17,8 +17,16 @@ let DatabaseService = class DatabaseService {
         this.config = config;
     }
     createMongooseOptions() {
-        const uri = this.config.get('Database.URI');
+        const environment = this.config.get('Database.ENV');
+        let uri;
         const name = this.config.get('Database.NAME');
+        if (environment == 'prod') {
+            uri =
+                'mongodb+srv://npandya2601:<npandya2601>@cluster0.bqa66gj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
+        }
+        else {
+            uri = 'mongodb://localhost:27017';
+        }
         return {
             uri,
         };

@@ -13,8 +13,16 @@ export class DatabaseService implements MongooseOptionsFactory {
   createMongooseOptions():
     | MongooseModuleOptions
     | Promise<MongooseModuleOptions> {
-    const uri = this.config.get<string>('Database.URI');
+    const environment = this.config.get<string>('Database.ENV');
+    let uri: string;
     const name = this.config.get<string>('Database.NAME');
+
+    if (environment == 'prod') {
+      uri =
+        'mongodb+srv://npandya2601:<npandya2601>@cluster0.bqa66gj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
+    } else {
+      uri = 'mongodb://localhost:27017';
+    }
     return {
       uri,
     };

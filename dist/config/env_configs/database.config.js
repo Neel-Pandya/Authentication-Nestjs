@@ -6,6 +6,7 @@ exports.DatabaseConfig = (0, config_1.registerAs)('Database', () => {
     return {
         URI: process.env.DB_URI,
         NAME: process.env.DB_NAME,
+        ENV: process.env.NODE_ENV,
     };
 });
 //# sourceMappingURL=database.config.js.map
