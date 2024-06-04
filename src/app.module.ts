@@ -11,6 +11,8 @@ import { AuthModule } from './auth/auth.module';
 import { JwtModule } from '@nestjs/jwt';
 import { JwtOption } from './common/jwt.options';
 import { MailModule } from './mailer/mailer.module';
+import { CloudinaryProvider } from './cloudinary/cloudinary.provider';
+import { CloudinaryService } from './cloudinary/cloudinary.service';
 
 @Global()
 @Module({
@@ -32,12 +34,16 @@ import { MailModule } from './mailer/mailer.module';
       provide: APP_FILTER,
       useClass: ZodFilter,
     },
+    CloudinaryProvider,
+    CloudinaryService,
   ],
   exports: [
     ConfigsModule,
     DatabaseModule,
     MongooseModelsModule,
     AuthModule,
+    CloudinaryProvider,
+    CloudinaryService,
     MailModule,
   ],
 })

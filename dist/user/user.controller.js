@@ -16,7 +16,6 @@ exports.UserController = void 0;
 const common_1 = require("@nestjs/common");
 const user_service_1 = require("./user.service");
 const platform_express_1 = require("@nestjs/platform-express");
-const file_options_1 = require("../common/file.options");
 const user_entity_1 = require("./entities/user.entity");
 const zod_pipe_1 = require("../helpers/pipes/zod.pipe");
 const user_validation_1 = require("../helpers/validation/user.validation");
@@ -24,9 +23,11 @@ const file_validation_1 = require("../common/file.validation");
 const auth_service_1 = require("../auth/auth.service");
 const auth_guard_1 = require("../guard/auth.guard");
 const zod_1 = require("zod");
+const cloudinary_service_1 = require("../cloudinary/cloudinary.service");
 let UserController = class UserController {
-    constructor(userService, authService) {
+    constructor(userService, cloudinaryService, authService) {
         this.userService = userService;
+        this.cloudinaryService = cloudinaryService;
         this.authService = authService;
     }
     async Users(request) {
@@ -35,16 +36,19 @@ let UserController = class UserController {
     async register(userBody, file) {
         (0, file_validation_1.fileValidation)(file);
         const filename = file.filename;
-        const user = await this.userService.createUser(userBody, filename);
-        if (!user)
+        const { secure_url } = await this.cloudinaryService.uploadImage(file);
+        const user = await this.userService.createUser(userBody, secure_url);
+        if (user) {
+            return {
+                status: 200,
+                message: 'User Created Successfully',
+            };
+        }
+        else
             throw new common_1.BadRequestException({
-                status: common_1.HttpStatus.BAD_REQUEST,
+                status: 400,
                 message: 'Error in creating the user',
             });
-        return {
-            status: common_1.HttpStatus.OK,
-            message: 'User Registered Successfully',
-        };
     }
     async login(body) {
         const { token, user } = await this.authService.authenticate(body);
@@ -70,7 +74,7 @@ __decorate([
 __decorate([
     (0, common_1.Post)('register'),
     (0, common_1.HttpCode)(common_1.HttpStatus.OK),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file', file_options_1.fileOptions)),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file')),
     __param(0, (0, common_1.Body)(new zod_pipe_1.ZodPipe(user_validation_1.UserRegisterSchema))),
     __param(1, (0, common_1.UploadedFile)()),
     __metadata("design:type", Function),
@@ -88,6 +92,7 @@ __decorate([
 exports.UserController = UserController = __decorate([
     (0, common_1.Controller)('user'),
     __metadata("design:paramtypes", [user_service_1.UserService,
+        cloudinary_service_1.CloudinaryService,
         auth_service_1.AuthService])
 ], UserController);
 //# sourceMappingURL=user.controller.js.map

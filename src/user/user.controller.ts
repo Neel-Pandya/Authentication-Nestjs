@@ -28,11 +28,14 @@ import { AuthService } from 'src/auth/auth.service';
 import { AuthGuard } from 'src/guard/auth.guard';
 import { Request } from 'express';
 import { z } from 'zod';
+import { CloudinaryService } from 'src/cloudinary/cloudinary.service';
+import { UploadApiResponse } from 'cloudinary';
 
 @Controller('user')
 export class UserController {
   constructor(
     private readonly userService: UserService,
+    private readonly cloudinaryService: CloudinaryService,
     private readonly authService: AuthService,
   ) {}
 
@@ -43,23 +46,25 @@ export class UserController {
   }
   @Post('register')
   @HttpCode(HttpStatus.OK)
-  @UseInterceptors(FileInterceptor('file', fileOptions))
+  @UseInterceptors(FileInterceptor('file'))
   async register(
     @Body(new ZodPipe(UserRegisterSchema)) userBody: User,
     @UploadedFile() file: Express.Multer.File,
-  ): Promise<IApiResponse> {
+  ) {
     fileValidation(file);
     const filename = file.filename;
-    const user = await this.userService.createUser(userBody, filename);
-    if (!user)
+    const { secure_url } = await this.cloudinaryService.uploadImage(file);
+    const user = await this.userService.createUser(userBody, secure_url);
+    if (user) {
+      return {
+        status: 200,
+        message: 'User Created Successfully',
+      };
+    } else
       throw new BadRequestException({
-        status: HttpStatus.BAD_REQUEST,
+        status: 400,
         message: 'Error in creating the user',
       });
-    return {
-      status: HttpStatus.OK,
-      message: 'User Registered Successfully',
-    };
   }
 
   @Post('/login')

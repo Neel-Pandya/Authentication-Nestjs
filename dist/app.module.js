@@ -17,6 +17,8 @@ const zod_filter_1 = require("./helpers/filters/zod.filter");
 const auth_module_1 = require("./auth/auth.module");
 const jwt_1 = require("@nestjs/jwt");
 const mailer_module_1 = require("./mailer/mailer.module");
+const cloudinary_provider_1 = require("./cloudinary/cloudinary.provider");
+const cloudinary_service_1 = require("./cloudinary/cloudinary.service");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -41,12 +43,16 @@ exports.AppModule = AppModule = __decorate([
                 provide: core_1.APP_FILTER,
                 useClass: zod_filter_1.ZodFilter,
             },
+            cloudinary_provider_1.CloudinaryProvider,
+            cloudinary_service_1.CloudinaryService,
         ],
         exports: [
             config_module_1.ConfigsModule,
             database_module_1.DatabaseModule,
             mongoose_models_module_1.MongooseModelsModule,
             auth_module_1.AuthModule,
+            cloudinary_provider_1.CloudinaryProvider,
+            cloudinary_service_1.CloudinaryService,
             mailer_module_1.MailModule,
         ],
     })
