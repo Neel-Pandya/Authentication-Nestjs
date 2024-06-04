@@ -19,7 +19,7 @@ export class DatabaseService implements MongooseOptionsFactory {
 
     if (environment == 'prod') {
       uri =
-        'mongodb+srv://npandya2601:<npandya2601>@cluster0.bqa66gj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
+        'mongodb+srv://npandya2601:neel2601@cluster0.bqa66gj.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
     } else {
       uri = 'mongodb://localhost:27017';
     }
