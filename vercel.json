@@ -11,12 +11,10 @@
         "MAIL_AUTH": "neelpandya2601@gmail.com",
         "MAIL_PASSWORD": "csyfiajhiamtmtgl"
     },
-    "build": [
-        {
-            "src": "dist/main.js",
-            "use": "@vercel/node"
-        }
-    ],
+    "build": {
+        "src": "dist/main.js",
+        "use": "@vercel/node"
+    },
     "routes": [
         {
             "src": "/(.*)",
